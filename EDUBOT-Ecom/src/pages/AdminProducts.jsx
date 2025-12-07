@@ -16,7 +16,7 @@ export const AdminProducts = () => {
   const { state: userState } = useUser();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [form, setForm] = useState({ title: '', price: '', category: '', description: '', imageUrl: '', stock: '', lowStockThreshold: '' });
+  const [form, setForm] = useState({ title: '', price: '', category: '', description: '', imageUrl: '', stock: 0, lowStockThreshold: 5 });
 
   const fetchProducts = () => {
     setLoading(true);
@@ -44,7 +44,7 @@ export const AdminProducts = () => {
       });
       addToast('Product added!', 'success');
       setShowAddModal(false);
-      setForm({ title: '', price: '', category: '', description: '', imageUrl: '', stock: '', lowStockThreshold: '' });
+      setForm({ title: '', price: '', category: '', description: '', imageUrl: '', stock: 0, lowStockThreshold: 5 });
       fetchProducts();
     } catch (err) {
       addToast(err.response?.data?.message || err.message || 'Failed to add product', 'error');
@@ -73,7 +73,7 @@ export const AdminProducts = () => {
       addToast('Product updated!', 'success');
       setShowEditModal(false);
       setEditProduct(null);
-      setForm({ title: '', price: '', category: '', description: '', imageUrl: '', stock: '', lowStockThreshold: '' });
+      setForm({ title: '', price: '', category: '', description: '', imageUrl: '', stock: 0, lowStockThreshold: 5 });
       fetchProducts();
     } catch (err) {
       addToast(err.response?.data?.message || err.message || 'Failed to update product', 'error');
@@ -134,9 +134,9 @@ export const AdminProducts = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
               <textarea className="w-full mb-3 p-2 border rounded" placeholder="Product description" value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} />
               <label className="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
-              <input className="w-full mb-3 p-2 border rounded" placeholder="10" type="number" min="0" value={form.stock} onChange={e => setForm(f => ({ ...f, stock: parseInt(e.target.value) || '' }))} />
+              <input className="w-full mb-3 p-2 border rounded" placeholder="10" type="number" min="0" value={form.stock} onChange={e => setForm(f => ({ ...f, stock: parseInt(e.target.value) || 0 }))} />
               <label className="block text-sm font-medium text-gray-700 mb-1">Low Stock Alert Threshold</label>
-              <input className="w-full mb-4 p-2 border rounded" placeholder="5" type="number" min="0" value={form.lowStockThreshold} onChange={e => setForm(f => ({ ...f, lowStockThreshold: parseInt(e.target.value) || '' }))} />
+              <input className="w-full mb-4 p-2 border rounded" placeholder="5" type="number" min="0" value={form.lowStockThreshold} onChange={e => setForm(f => ({ ...f, lowStockThreshold: parseInt(e.target.value) || 5 }))} />
               <div className="flex justify-end space-x-2">
                 <button onClick={() => setShowAddModal(false)} className="px-4 py-2 bg-gray-200 rounded">Cancel</button>
                 <button onClick={handleAddProduct} className="px-4 py-2 bg-purple-600 text-white rounded">Add</button>
@@ -161,9 +161,9 @@ export const AdminProducts = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
               <textarea className="w-full mb-3 p-2 border rounded" placeholder="Product description" value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} />
               <label className="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
-              <input className="w-full mb-3 p-2 border rounded" placeholder="10" type="number" min="0" value={form.stock} onChange={e => setForm(f => ({ ...f, stock: parseInt(e.target.value) || '' }))} />
+              <input className="w-full mb-3 p-2 border rounded" placeholder="10" type="number" min="0" value={form.stock} onChange={e => setForm(f => ({ ...f, stock: parseInt(e.target.value) || 0 }))} />
               <label className="block text-sm font-medium text-gray-700 mb-1">Low Stock Alert Threshold</label>
-              <input className="w-full mb-4 p-2 border rounded" placeholder="5" type="number" min="0" value={form.lowStockThreshold} onChange={e => setForm(f => ({ ...f, lowStockThreshold: parseInt(e.target.value) || '' }))} />
+              <input className="w-full mb-4 p-2 border rounded" placeholder="5" type="number" min="0" value={form.lowStockThreshold} onChange={e => setForm(f => ({ ...f, lowStockThreshold: parseInt(e.target.value) || 5 }))} />
               <div className="flex justify-end space-x-2">
                 <button onClick={() => setShowEditModal(false)} className="px-4 py-2 bg-gray-200 rounded">Cancel</button>
                 <button onClick={handleUpdateProduct} className="px-4 py-2 bg-blue-600 text-white rounded">Update</button>

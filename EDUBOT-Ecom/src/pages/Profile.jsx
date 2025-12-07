@@ -24,7 +24,7 @@ export const Profile = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
-      const response = await axios.get('http://localhost:5000/api/orders/my', {
+      const response = await axios.get('/api/orders/my', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
